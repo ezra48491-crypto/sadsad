@@ -1,0 +1,27 @@
+#NoEnv
+#SingleInstance Force
+SetBatchLines -1
+CoordMode, Pixel, Screen
+CoordMode, Mouse, Screen
+
+CheckX := 960
+CheckY := 540
+OverlapColor := 0xFFFFFF
+
+HoldKey := "X"
+ClickDelay := 20
+
+~*%HoldKey%::
+while GetKeyState(HoldKey, "P")
+{
+    PixelGetColor, color, CheckX, CheckY, RGB
+    if (color = OverlapColor)
+    {
+        Click
+        Sleep 120
+    }
+    Sleep ClickDelay
+}
+return
+
+Esc::ExitApp
